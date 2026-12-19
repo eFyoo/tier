@@ -1,0 +1,113 @@
+/* efyo.ru — дополнения поверх assets/css/style.css */
+
+/* Фон без прокрутки текстуры по таймеру. */
+body {
+  animation: none;
+  background-image: url("sky.svg");
+  background-position: 0 0;
+  background-size: 1543px 1367px;
+  background-repeat: repeat;
+}
+
+/* Сам след живёт около секунды. На странице одновременно виден максимум один. */
+.efyo-meteor {
+  position:fixed;
+  z-index:0;
+  display:block;
+  pointer-events:none;
+  height:2px;
+  border-radius:100%;
+  transform-origin:100% 50%;
+  background:linear-gradient(90deg,transparent 0%,rgba(179,136,255,.18) 30%,#b388ff 85%,#fff);
+  animation:efyo-flight 1s cubic-bezier(.27,.18,.47,.95) both;
+}
+.efyo-meteor::after {
+  content:"";
+  position:absolute;
+  right:-2px;
+  top:-1px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 5px 1px #cec4ff, 0 0 11px 3px #a855f7;
+}
+@keyframes efyo-flight {
+  0% { opacity:0; transform:translate3d(0,0,0) rotate(var(--angle)) scaleX(.28) }
+  21% { opacity:.97 }
+  64% { opacity:.85 }
+  100% { opacity:0; transform:translate3d(var(--dx),var(--dy),0) rotate(var(--angle)) scaleX(1) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .efyo-meteor:not(.sample){ display:none }
+}
+.main-content { z-index:1; }
+
+/* Однотонная панель без фильтра и принудительного выделения большого слоя. */
+.main-content {
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  transform:none;
+  backface-visibility:visible;
+  perspective:none;
+  background-color:rgba(26,22,37,.955) !important;
+}
+.scroll-to-top, .floating-home-btn {
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+
+/* Четыре уголка. Их положение определяется высотой самой панели. */
+.main-content { padding-top:.9rem !important; padding-bottom:1.05rem !important; }
+.main-content::before,.main-content::after {
+  position:absolute;
+  content:"";
+  pointer-events:none;
+  height:55px;
+  left:4px;right:4px;
+  background:url("corner.svg") top left no-repeat,url("corner-r.svg") top right no-repeat;
+  background-size:94px 55px;
+}
+.main-content::before { top:4px }
+.main-content::after { bottom:4px;transform:scaleY(-1) }
+@media(max-width:480px) {
+  .main-content::before,.main-content::after {
+    height:38px;left:2px;right:2px;background-size:63px 37px;
+  }
+}
+
+/* Искры у разделителей. */
+.efyo-home .main-content > h1:first-child {
+  border-image:linear-gradient(90deg,#7b0fd0,rgba(123,15,208,.42) 75%,transparent) 1;
+}
+.efyo-home .main-content > h2 {
+  position:relative;
+  padding-bottom:.23rem;
+  margin-bottom:.84rem;
+  border-image:linear-gradient(90deg,#7b0fd0 0%,rgba(123,15,208,.72) 42%,transparent calc(100% - 35px)) 1;
+}
+.efyo-home .main-content > h2::after {
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:-8.5px;
+  width:44px;
+  height:16px;
+  background:url("spark.svg") no-repeat center / contain;
+  pointer-events:none;
+}
+
+/* Нативная ширина и прокрутка. */
+html {
+  scrollbar-color:#b388ff #1a1625;
+}
+@supports not (scrollbar-color:#b388ff #1a1625) {
+  ::-webkit-scrollbar {width:13px;height:13px}
+  ::-webkit-scrollbar-track {background:#1a1625}
+  ::-webkit-scrollbar-thumb {border:3px solid #1a1625;background:#b388ff;border-radius:20px}
+  ::-webkit-scrollbar-thumb:hover {background:#cec4ff}
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  body { animation:none }
+}

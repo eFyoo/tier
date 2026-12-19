@@ -4,19 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/efyo/theme.css' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/efyo/hat-tab.png' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/efyo/hat-tab.svg' | relative_url }}">
   <title>{{ page.title | default: site.title }}</title>
 </head>
-<body>
-  <body>
-    
-    {% if page.url != "/" %}
-      <a href="{{ '/' | relative_url }}" class="floating-home-btn" title="На главную">
-        🧹 <span>tier</span>
-      </a>
-    {% endif %}
-
+<body{% if page.url == "/" %} class="efyo-home"{% endif %}>
+  {% if page.url != "/" %}
+    <a href="{{ '/' | relative_url }}" class="floating-home-btn" title="На главную">
+      🧹 <span>tier</span>
+    </a>
+  {% endif %}
   <main class="main-content">
     {{ content }}
-  </main> <a href="#top" class="scroll-to-top" title="Наверх">↑ Наверх</a>
+  </main>
+  <a href="#top" class="scroll-to-top" title="Наверх">↑ Наверх</a>
+  <script defer src="{{ '/assets/efyo/sky.js' | relative_url }}"></script>
 </body>
 </html>
