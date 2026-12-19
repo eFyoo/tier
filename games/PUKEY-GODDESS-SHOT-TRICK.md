@@ -1,0 +1,9 @@
+# **пуки**
+Норм
+
+![](../img/PUKEYGODDESSSHOTTRICK_1.png)
+![](../img/PUKEYGODDESSSHOTTRICK_2.png)
+![](../img/PUKEYGODDESSSHOTTRICK_3.jpg)
+![](../img/PUKEYGODDESSSHOTTRICK_4.jpg)
+![](../img/PUKEYGODDESSSHOTTRICK_5.jpg)
+![](../img/PUKEYGODDESSSHOTTRICK_6.jpg)
